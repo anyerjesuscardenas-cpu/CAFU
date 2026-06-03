@@ -1,16 +1,19 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-inicio',
   standalone: true,
   templateUrl: './inicio.html',
-  styleUrl: './inicio.css' 
+  styleUrl: './inicio.css'
 })
 export class InicioComponent {
+  private router = inject(Router);
+
   irAMenuPublico() {
-    console.log("Redirigiendo a menú...");
+    this.router.navigate(['/menu-vista']);
   }
-  
+
   irALogin() {
     console.log("Redirigiendo a login...");
   }

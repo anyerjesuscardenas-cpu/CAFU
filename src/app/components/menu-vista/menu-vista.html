@@ -1,0 +1,63 @@
+<div class="menu-vista-contenedor">
+  
+  <nav class="navbar-cafu">
+    <div class="nav-brand-container">
+      <img src="/imagenes/logo-blanco.png" alt="Logo CAFU" class="nav-logo">
+      <div class="nav-brand">
+        <span class="logo-unistmo">UNISTMO</span>
+        <span class="campus-tag">Campus Tehuantepec</span>
+      </div>
+    </div>
+    <div class="nav-actions">
+       <button class="btn-nav btn-iniciar" (click)="irALogin()">INICIAR</button>
+       <button class="btn-nav btn-ordenar-nav" (click)="completarOrden()">
+         ORDENAR ({{ totalArticulos }})
+       </button>
+    </div>
+  </nav>
+
+  <main class="menu-main">
+    <div class="menu-header-seccion">
+      <h1 class="titulo-menu">Nuestro Menú</h1>
+      <div class="alerta-vista">
+        <span class="icono-alerta">ℹ️</span>
+        <p>Agrega productos a tu carrito y regístrate para pedir.</p>
+      </div>
+    </div>
+
+    <div class="grid-platillos">
+      <article class="platillo-card" *ngFor="let platillo of platillos">
+        
+        <div class="platillo-imagen">
+          <span class="icono-foto">📷</span>
+        </div>
+
+        <div class="platillo-info">
+          <div>
+            <div class="platillo-encabezado">
+              <h3 class="platillo-nombre">{{ platillo.nombre }}</h3>
+              <span class="platillo-precio">${{ platillo.precio }}</span>
+            </div>
+            <p class="platillo-descripcion">{{ platillo.descripcion }}</p>
+          </div>
+          
+          <div class="contenedor-botones-accion">
+            <button 
+              *ngIf="obtenerCantidad(platillo) === 0"
+              class="btn-agregar" 
+              (click)="agregarAlCarrito(platillo)">
+              AGREGAR
+            </button>
+
+            <div class="controles-cantidad" *ngIf="obtenerCantidad(platillo) > 0">
+              <button class="btn-ctrl" (click)="quitarDelCarrito(platillo)">-</button>
+              <span class="cantidad-texto">{{ obtenerCantidad(platillo) }} EN CARRITO</span>
+              <button class="btn-ctrl" (click)="agregarAlCarrito(platillo)">+</button>
+            </div>
+          </div>
+
+        </div>
+      </article>
+    </div>
+  </main>
+</div>
