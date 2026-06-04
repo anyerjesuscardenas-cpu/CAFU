@@ -8,30 +8,36 @@
         <span class="campus-tag">Campus Tehuantepec</span>
       </div>
     </div>
-    <div class="nav-actions">
-       <button class="btn-nav btn-iniciar" (click)="irALogin()">INICIAR</button>
-       <button class="btn-nav btn-ordenar-nav" (click)="completarOrden()">
+    
+    <div class="nav-actions" *ngIf="!isLoggedIn">
+       <button class="btn-nav btn-iniciar" (click)="abrirModal('login')">INICIAR</button>
+       <button class="btn-nav btn-ordenar-nav" (click)="intentarOrdenar()">
          ORDENAR ({{ totalArticulos }})
        </button>
     </div>
+
+    <div class="nav-actions" *ngIf="isLoggedIn">
+      <button class="btn-nav btn-iniciar">MI PEDIDO</button>
+      <button class="btn-nav btn-salir" (click)="cerrarSesion()">SALIR</button>
+      <button class="btn-nav btn-ordenar-nav" (click)="intentarOrdenar()">
+        ORDENAR ({{ totalArticulos }})
+      </button>
+
+   </div>
   </nav>
 
   <main class="menu-main">
     <div class="menu-header-seccion">
       <h1 class="titulo-menu">Nuestro Menú</h1>
-      <div class="alerta-vista">
+      <div class="alerta-vista" *ngIf="!isLoggedIn">
         <span class="icono-alerta">ℹ️</span>
-        <p>Agrega productos a tu carrito y regístrate para pedir.</p>
+        <p>Agrega productos a tu carrito. Te pediremos tus datos al ordenar.</p>
       </div>
     </div>
 
     <div class="grid-platillos">
       <article class="platillo-card" *ngFor="let platillo of platillos">
-        
-        <div class="platillo-imagen">
-          <span class="icono-foto">📷</span>
-        </div>
-
+        <div class="platillo-imagen"><span class="icono-foto">📷</span></div>
         <div class="platillo-info">
           <div>
             <div class="platillo-encabezado">
@@ -42,22 +48,49 @@
           </div>
           
           <div class="contenedor-botones-accion">
-            <button 
-              *ngIf="obtenerCantidad(platillo) === 0"
-              class="btn-agregar" 
-              (click)="agregarAlCarrito(platillo)">
-              AGREGAR
-            </button>
-
+            <button *ngIf="obtenerCantidad(platillo) === 0" class="btn-agregar" (click)="agregarAlCarrito(platillo)">AGREGAR</button>
             <div class="controles-cantidad" *ngIf="obtenerCantidad(platillo) > 0">
               <button class="btn-ctrl" (click)="quitarDelCarrito(platillo)">-</button>
-              <span class="cantidad-texto">{{ obtenerCantidad(platillo) }} EN CARRITO</span>
+              <span class="cantidad-texto">{{ obtenerCantidad(platillo) }}</span>
               <button class="btn-ctrl" (click)="agregarAlCarrito(platillo)">+</button>
             </div>
           </div>
-
         </div>
       </article>
     </div>
   </main>
-</div>
+
+  <div class="modal-overlay" *ngIf="mostrarModalAuth">
+    <div class="modal-content">
+      <h2 class="modal-titulo">{{ tipoModal === 'registro' ? '¡Último paso!' : 'Iniciar Sesión' }}</h2>
+      <p class="modal-desc">{{ tipoModal === 'registro' ? 'Ingresa tus datos para confirmar tu pedido y notificarte por WhatsApp.' : 'Ingresa tu correo y contraseña para acceder a tu cuenta.' }}</p>
+      
+      <form (ngSubmit)="procesarFormulario()" class="formulario-modal">
+        
+        <!-- Estos campos SOLO aparecen si se está registrando/ordenando -->
+        <div class="form-grupo" *ngIf="tipoModal === 'registro'">
+          <label>Nombre Completo:</label>
+          <input type="text" name="nombre" [(ngModel)]="usuarioForm.nombre" placeholder="Ej. Juan Pérez">
+        </div>
+        <div class="form-grupo" *ngIf="tipoModal === 'registro'">
+          <label>Teléfono (WhatsApp):</label>
+          <input type="tel" name="whatsapp" [(ngModel)]="usuarioForm.whatsapp" placeholder="10 dígitos">
+        </div>
+
+        <!-- Estos campos SIEMPRE aparecen -->
+        <div class="form-grupo">
+          <label>Correo Institucional:</label>
+          <input type="email" name="correo" [(ngModel)]="usuarioForm.correo" required placeholder="@">
+        </div>
+        <div class="form-grupo">
+          <label>{{ tipoModal === 'registro' ? 'Crea una contraseña:' : 'Contraseña:' }}</label>
+          <input type="password" name="password" [(ngModel)]="usuarioForm.password" required placeholder="***">
+        </div>
+        
+        <div class="modal-botones">
+          <button type="button" class="btn-secundario" (click)="cerrarModal()">VOLVER</button>
+          <button type="submit" class="btn-primario">{{ tipoModal === 'registro' ? 'CONFIRMAR ORDEN' : 'INGRESAR' }}</button>
+        </div>
+      </form>
+    </div>
+  </div>

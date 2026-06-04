@@ -16,11 +16,36 @@
     <div class="caja-interactiva">
       <h2 class="saludo">¡Hola de nuevo!</h2>
       <p class="texto-bienvenida">Bienvenido al sistema de pedidos en línea de la cafetería universitaria.</p>
+      
       <div class="botones">
         <button class="btn-primario" (click)="irAMenuPublico()">VER MENÚ</button>
-        <button class="btn-secundario">INICIAR SESIÓN / REGISTRARSE</button>
+        <button class="btn-secundario" (click)="abrirLogin()">INICIAR SESIÓN / REGISTRARSE</button>
       </div>
     </div>
+
+    <div class="modal-overlay" *ngIf="mostrarModalLogin">
+  <div class="modal-content">
+    <h2 class="modal-titulo">Iniciar Sesión</h2>
+    <p class="modal-desc">Ingresa tus credenciales para acceder al sistema de pedidos.</p>
+    
+    <form (ngSubmit)="procesarLogin()" class="formulario-modal">
+      <div class="form-grupo">
+        <label>Correo Institucional:</label>
+        <input type="email" name="correo" [(ngModel)]="usuarioLogin.correo" required placeholder="@">
+      </div>
+      <div class="form-grupo">
+        <label>Contraseña:</label>
+        <input type="password" name="password" [(ngModel)]="usuarioLogin.password" required placeholder="***">
+      </div>
+      
+      <div class="modal-botones">
+        <button type="button" class="btn-secundario" (click)="cerrarModal()">VOLVER</button>
+        <button type="submit" class="btn-primario">INGRESAR</button>
+      </div>
+    </form>
+  </div>
+</div>
+
     <footer class="footer-cafu">
       <p>© CAFU 2026</p>
     </footer>

@@ -1,16 +1,28 @@
 import { Component, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Router } from '@angular/router';
+import { FormsModule } from '@angular/forms';
 
 @Component({
   selector: 'app-menu-vista',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, FormsModule],
   templateUrl: './menu-vista.html',
   styleUrls: ['./menu-vista.css']
 })
 export class MenuVistaComponent {
   private router = inject(Router);
+
+  isLoggedIn = false;
+  mostrarModalAuth = false;
+  tipoModal: 'login' | 'registro' = 'login'; // Controla qué formulario se muestra
+  
+  usuarioForm = {
+    nombre: '',
+    whatsapp: '',
+    correo: '',
+    password: ''
+  };
 
   platillos = [
     { nombre: 'Chilaquiles', descripcion: 'Rojos y verdes. Tortilla con salsa y pollo.', precio: 60 },
@@ -18,11 +30,7 @@ export class MenuVistaComponent {
     { nombre: 'Entomatadas', descripcion: 'Rojas y verdes.', precio: 45 },
     { nombre: 'Enfrijoladas', descripcion: 'Con queso y crema.', precio: 45 },
     { nombre: 'Omelet', descripcion: 'Verduras, jamón o salchicha.', precio: 55 },
-    { nombre: 'Huevos al gusto', descripcion: 'Jamón, salchicha o chorizo.', precio: 50 },
-    { nombre: 'Burritos', descripcion: 'Carne, quesillo, chorizo o jamón.', precio: 45 },
-    { nombre: 'Gorditas', descripcion: 'Carne y quesillo.', precio: 25 },
-    { nombre: 'Tacos', descripcion: 'Carne o chorizo.', precio: 15 },
-    { nombre: 'Arroz con leche', descripcion: 'Postre casero.', precio: 20 }
+    { nombre: 'Burritos', descripcion: 'Carne, quesillo, chorizo o jamón.', precio: 45 }
   ];
 
   carrito: any[] = [];
@@ -46,16 +54,51 @@ export class MenuVistaComponent {
     return this.carrito.length;
   }
 
-  irALogin() {
-    this.router.navigate(['/inicio']); 
+  // --- CONTROL DEL MODAL ---
+  abrirModal(tipo: 'login' | 'registro') {
+    this.tipoModal = tipo;
+    this.mostrarModalAuth = true;
   }
 
-  completarOrden() {
+  cerrarModal() {
+    this.mostrarModalAuth = false;
+  }
+
+  intentarOrdenar() {
     if (this.totalArticulos === 0) {
       alert('Tu carrito está vacío. Agrega algunos platillos primero.');
       return;
     }
-    alert(`¡Tienes ${this.totalArticulos} producto(s) en tu carrito!\nPara confirmar tu pedido, por favor inicia sesión o regístrate.`);
-    this.router.navigate(['/inicio']);
+    
+    if (!this.isLoggedIn) {
+      this.abrirModal('registro'); // Abre el modal en modo registro
+    } else {
+      this.confirmarPedido();
+    }
+  }
+
+  procesarFormulario() {
+    if (this.tipoModal === 'registro') {
+      console.log('Registrando y ordenando:', this.usuarioForm);
+      this.isLoggedIn = true;
+      this.mostrarModalAuth = false;
+      this.confirmarPedido();
+    } else {
+      console.log('Iniciando sesión:', this.usuarioForm.correo);
+      this.isLoggedIn = true;
+      this.mostrarModalAuth = false;
+      alert('¡Bienvenido de vuelta!');
+    }
+  }
+
+  confirmarPedido() {
+    alert(`¡Pedido confirmado!\nRecibirás un mensaje de WhatsApp cuando esté listo.`);
+    this.carrito = []; 
+  }
+
+  cerrarSesion() {
+    this.isLoggedIn = false;
+    this.carrito = [];
+    alert('Sesión cerrada.');
   }
 }

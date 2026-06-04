@@ -2,7 +2,7 @@
   display: flex;
   flex-direction: column;
   min-height: 100vh;
-  background-color: #f8f9fa; 
+  background-color: #ffffff; 
   font-family: 'Inter', sans-serif;
   padding-bottom: 80px; 
 }
@@ -103,7 +103,7 @@
 }
 
 .titulo-menu {
-  color: #2c1e16;
+  color: #271c15;
   font-size: 2rem;
   font-weight: 900;
   margin-bottom: 15px;
@@ -328,4 +328,126 @@
     width: 100%;
     justify-content: space-between;
   }
+}
+
+/* --- ESTILOS DEL ESTADO AUTENTICADO --- */
+.btn-salir {
+  background-color: transparent;
+  color: #d9534f;
+  border: 1px solid #d9534f;
+}
+
+.btn-salir:hover {
+  background-color: #d9534f;
+  color: #ffffff;
+}
+
+/* --- ESTILOS DEL MODAL (CHECKOUT TRANSPARENTE) --- */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(44, 30, 22, 0.85); /* Fondo oscuro semitransparente */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  padding: 20px;
+}
+
+.modal-content {
+  background-color: #ffffff;
+  padding: 30px;
+  border-radius: 12px;
+  width: 100%;
+  max-width: 450px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+  border: 2px solid #2c1e16;
+}
+
+.modal-titulo {
+  color: #2c1e16;
+  margin-top: 0;
+  margin-bottom: 10px;
+  font-weight: 900;
+  font-size: 1.5rem;
+  text-align: center;
+}
+
+.modal-desc {
+  color: #666666;
+  font-size: 0.9rem;
+  text-align: center;
+  margin-bottom: 25px;
+}
+
+.formulario-modal {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.form-grupo {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.form-grupo label {
+  font-size: 0.8rem;
+  font-weight: 800;
+  color: #2c1e16;
+  text-transform: uppercase;
+}
+
+.form-grupo input {
+  padding: 10px 12px;
+  border: 1px solid #cccccc;
+  border-radius: 6px;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.95rem;
+}
+
+.form-grupo input:focus {
+  outline: none;
+  border-color: #e8b273;
+  box-shadow: 0 0 0 2px rgba(232, 178, 115, 0.3);
+}
+
+.modal-botones {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  margin-top: 20px;
+}
+
+.modal-botones button {
+  flex: 1;
+  padding: 12px;
+  font-weight: 800;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.btn-secundario {
+  background-color: transparent;
+  border: 2px solid #2c1e16;
+  color: #2c1e16;
+}
+
+.btn-secundario:hover {
+  background-color: #f0f0f0;
+}
+
+.btn-primario {
+  background-color: #e8b273;
+  border: none;
+  color: #2c1e16;
+}
+
+.btn-primario:hover {
+  background-color: #d8a05d;
 }
