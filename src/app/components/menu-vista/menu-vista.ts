@@ -35,6 +35,16 @@ export class MenuVistaComponent {
 
   carrito: any[] = [];
 
+  // ==========================================
+  // --- NAVEGACIÓN ---
+  // ==========================================
+  irAInicio() {
+    this.router.navigate(['/']);
+  }
+
+  // ==========================================
+  // --- CONTROL DEL CARRITO ---
+  // ==========================================
   agregarAlCarrito(platillo: any) {
     this.carrito.push(platillo);
   }
@@ -54,7 +64,9 @@ export class MenuVistaComponent {
     return this.carrito.length;
   }
 
-  // --- CONTROL DEL MODAL ---
+  // ==========================================
+  // --- CONTROL DEL MODAL Y SESIÓN ---
+  // ==========================================
   abrirModal(tipo: 'login' | 'registro') {
     this.tipoModal = tipo;
     this.mostrarModalAuth = true;
