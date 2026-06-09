@@ -1,0 +1,75 @@
+<div class="estado-vista-contenedor">
+  <nav class="navbar-cafu">
+    <div class="nav-brand-container">
+      <img src="/imagenes/logo-blanco.png" alt="Logo CAFU" class="nav-logo">
+      <div class="nav-brand">
+        <span class="logo-unistmo">UNISTMO</span>
+        <span class="campus-tag">Campus Tehuantepec</span>
+      </div>
+    </div>
+    
+    <div class="nav-actions">
+      <button class="btn-nav btn-volver" (click)="volverAlMenu()">VOLVER</button>
+      <button class="btn-nav btn-salir" (click)="cerrarSesion()">SALIR</button>
+   </div>
+  </nav>
+
+  <main class="estado-main">
+    <div class="header-seccion">
+      <h1 class="titulo-principal">Estado de mi Pedido</h1>
+    </div>
+
+    <div class="contenedor-tarjeta-estado" *ngIf="pedidoActivo">
+      <article class="tarjeta-estado">
+        
+        <div class="tarjeta-header">
+          <h2>PEDIDO #{{ pedidoActivo.id }}</h2>
+        </div>
+
+        <div class="tarjeta-grid">
+          
+          <div class="columna-info">
+            <div class="dato-fila">
+              <span class="etiqueta">ESTADO:</span>
+              <span class="valor valor-destacado">[ {{ pedidoActivo.estado }} ]</span>
+            </div>
+            
+            <hr class="linea-divisora">
+            
+            <div class="dato-fila">
+              <span class="etiqueta">COLA:</span>
+              <span class="valor">{{ pedidoActivo.personasEnCola }} PERSONAS</span>
+            </div>
+            
+            <div class="dato-fila">
+              <span class="etiqueta">TIEMPO EST.:</span>
+              <span class="valor">{{ pedidoActivo.tiempoEstimadoMin }} MIN</span>
+            </div>
+          </div>
+
+          <div class="columna-acciones">
+            <div class="caja-informacion">
+              Recibirás un mensaje de WhatsApp cuando el pedido esté marcado como 'LISTO'.
+            </div>
+            
+            <div class="caja-informacion advertencia" *ngIf="pedidoActivo.puedeCancelar">
+              Solo podrás cancelar el pedido antes de recibir la confirmación de la cafetería.
+            </div>
+
+            <div class="tarjeta-boton" *ngIf="pedidoActivo.puedeCancelar">
+              <button class="btn-cancelar" (click)="cancelarPedido()">CANCELAR PEDIDO</button>
+            </div>
+          </div>
+
+        </div>
+        
+      </article>
+    </div>
+
+    <div class="contenedor-tarjeta-estado vacio" *ngIf="!pedidoActivo">
+      <p>No tienes pedidos activos en este momento.</p>
+      <button class="btn-primario" (click)="volverAlMenu()">IR AL MENÚ</button>
+    </div>
+
+  </main>
+</div>

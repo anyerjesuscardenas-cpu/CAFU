@@ -1,6 +1,7 @@
 <div class="menu-vista-contenedor">
   
-  <div class="nav-brand-container" (click)="irAInicio()" style="cursor: pointer;">
+  <nav class="navbar-cafu">
+    <div class="nav-brand-container">
       <img src="/imagenes/logo-blanco.png" alt="Logo CAFU" class="nav-logo">
       <div class="nav-brand">
         <span class="logo-unistmo">UNISTMO</span>
@@ -9,74 +10,202 @@
     </div>
     
     <div class="nav-actions" *ngIf="!isLoggedIn">
-       <button class="btn-nav btn-iniciar" (click)="abrirModal('login')">INICIAR</button>
-       <button class="btn-nav btn-ordenar-nav" (click)="intentarOrdenar()">
-         ORDENAR ({{ totalArticulos }})
-       </button>
+       <button class="btn-nav btn-iniciar" (click)="abrirModalAuth('login')">INICIAR</button>
+       <button class="btn-nav btn-ordenar-nav" (click)="intentarOrdenar()">ORDENAR ({{ totalArticulos }})</button>
     </div>
 
     <div class="nav-actions" *ngIf="isLoggedIn">
-      <button class="btn-nav btn-iniciar">MI PEDIDO</button>
+      <button class="btn-nav btn-iniciar" (click)="irAMisPedidos()">MIS PEDIDOS</button>
       <button class="btn-nav btn-salir" (click)="cerrarSesion()">SALIR</button>
-      <button class="btn-nav btn-ordenar-nav" (click)="intentarOrdenar()">
-        ORDENAR ({{ totalArticulos }})
-      </button>
-
+      <button class="btn-nav btn-ordenar-nav" (click)="intentarOrdenar()">ORDENAR ({{ totalArticulos }})</button>
    </div>
   </nav>
+
+  <div class="tabs-categorias movil-solo">
+    <button class="tab-btn" [class.activo]="categoriaActiva === 'desayunos'" [disabled]="!esHoraDesayuno" (click)="cambiarCategoria('desayunos')">
+      Desayunos <span class="horario-tab" *ngIf="!esHoraDesayuno">(Cerrado)</span>
+    </button>
+    <button class="tab-btn" [class.activo]="categoriaActiva === 'comidas'" [disabled]="!esHoraComida" (click)="cambiarCategoria('comidas')">
+      Comidas <span class="horario-tab" *ngIf="!esHoraComida">(A partir de 1PM)</span>
+    </button>
+    <button class="tab-btn" [class.activo]="categoriaActiva === 'bebidas'" (click)="cambiarCategoria('bebidas')">
+      Bebidas
+    </button>
+  </div>
 
   <main class="menu-main">
     <div class="menu-header-seccion">
       <h1 class="titulo-menu">Nuestro Menú</h1>
       <div class="alerta-vista" *ngIf="!isLoggedIn">
-        <span class="icono-alerta">ℹ️</span>
         <p>Agrega productos a tu carrito. Te pediremos tus datos al ordenar.</p>
       </div>
     </div>
 
-    <div class="grid-platillos">
-      <article class="platillo-card" *ngFor="let platillo of platillos">
-        <div class="platillo-imagen"><span class="icono-foto">📷</span></div>
-        <div class="platillo-info">
-          <div>
-            <div class="platillo-encabezado">
-              <h3 class="platillo-nombre">{{ platillo.nombre }}</h3>
-              <span class="platillo-precio">${{ platillo.precio }}</span>
-            </div>
-            <p class="platillo-descripcion">{{ platillo.descripcion }}</p>
+    <div class="layout-doble">
+      <div class="contenido-principal">
+        <section class="seccion-menu" 
+                 [ngStyle]="{'order': esHoraDesayuno ? 1 : 2}"
+                 [ngClass]="{'inactiva': !esHoraDesayuno, 'oculta-movil': categoriaActiva !== 'desayunos'}">
+          <div class="header-seccion-interna">
+            <h2>DESAYUNOS <span class="badge-cerrado" *ngIf="!esHoraDesayuno">CERRADO</span></h2>
           </div>
-          
-          <div class="contenedor-botones-accion">
-            <button *ngIf="obtenerCantidad(platillo) === 0" class="btn-agregar" (click)="agregarAlCarrito(platillo)">AGREGAR</button>
-            <div class="controles-cantidad" *ngIf="obtenerCantidad(platillo) > 0">
-              <button class="btn-ctrl" (click)="quitarDelCarrito(platillo)">-</button>
-              <span class="cantidad-texto">{{ obtenerCantidad(platillo) }}</span>
-              <button class="btn-ctrl" (click)="agregarAlCarrito(platillo)">+</button>
-            </div>
+          <div class="grid-platillos">
+            <article class="platillo-card" *ngFor="let platillo of platillosDesayuno">
+              <div class="platillo-imagen"><span class="icono-foto">📷</span></div>
+              <div class="platillo-info">
+                <div>
+                  <div class="platillo-encabezado">
+                    <h3 class="platillo-nombre">{{ platillo.nombre }}</h3>
+                    <span class="platillo-precio">${{ platillo.precio }}</span>
+                  </div>
+                  <p class="platillo-descripcion">{{ platillo.descripcion }}</p>
+                </div>
+                <div class="contenedor-botones-accion">
+                  <button *ngIf="obtenerCantidad(platillo) === 0" class="btn-agregar" (click)="abrirDetalle(platillo)">AGREGAR</button>
+                  <div class="controles-cantidad" *ngIf="obtenerCantidad(platillo) > 0">
+                    <button class="btn-ctrl" (click)="quitarDelCarrito(platillo)">-</button>
+                    <span class="cantidad-texto">{{ obtenerCantidad(platillo) }}</span>
+                    <button class="btn-ctrl" (click)="abrirDetalle(platillo)">+</button>
+                  </div>
+                </div>
+              </div>
+            </article>
           </div>
+        </section>
+
+        <section class="seccion-menu" 
+                 [ngStyle]="{'order': esHoraComida ? 1 : 2}"
+                 [ngClass]="{'inactiva': !esHoraComida, 'oculta-movil': categoriaActiva !== 'comidas'}">
+          <div class="header-seccion-interna">
+            <h2>COMIDAS <span class="badge-cerrado" *ngIf="!esHoraComida">DISPONIBLE A LA 1:00 PM</span></h2>
+          </div>
+          <div class="grid-platillos">
+            <article class="platillo-card" *ngFor="let platillo of platillosComida">
+              <div class="platillo-imagen"><span class="icono-foto">📷</span></div>
+              <div class="platillo-info">
+                <div>
+                  <div class="platillo-encabezado">
+                    <h3 class="platillo-nombre">{{ platillo.nombre }}</h3>
+                    <span class="platillo-precio">${{ platillo.precio }}</span>
+                  </div>
+                  <p class="platillo-descripcion">{{ platillo.descripcion }}</p>
+                </div>
+                <div class="contenedor-botones-accion">
+                  <button *ngIf="obtenerCantidad(platillo) === 0" class="btn-agregar" (click)="abrirDetalle(platillo)">AGREGAR</button>
+                  <div class="controles-cantidad" *ngIf="obtenerCantidad(platillo) > 0">
+                    <button class="btn-ctrl" (click)="quitarDelCarrito(platillo)">-</button>
+                    <span class="cantidad-texto">{{ obtenerCantidad(platillo) }}</span>
+                    <button class="btn-ctrl" (click)="abrirDetalle(platillo)">+</button>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="seccion-menu movil-solo" [ngClass]="{'oculta-movil': categoriaActiva !== 'bebidas'}">
+          <div class="header-seccion-interna">
+            <h2>BEBIDAS</h2>
+          </div>
+          <div class="grid-platillos">
+            <article class="platillo-card" *ngFor="let bebida of platillosBebida">
+              <div class="platillo-imagen"><span class="icono-foto">📷</span></div>
+              <div class="platillo-info">
+                <div>
+                  <div class="platillo-encabezado">
+                    <h3 class="platillo-nombre">{{ bebida.nombre }}</h3>
+                    <span class="platillo-precio">${{ bebida.precio }}</span>
+                  </div>
+                  <p class="platillo-descripcion">{{ bebida.descripcion }}</p>
+                </div>
+                <div class="contenedor-botones-accion">
+                  <button *ngIf="obtenerCantidad(bebida) === 0" class="btn-agregar" (click)="abrirDetalle(bebida)">AGREGAR</button>
+                  <div class="controles-cantidad" *ngIf="obtenerCantidad(bebida) > 0">
+                    <button class="btn-ctrl" (click)="quitarDelCarrito(bebida)">-</button>
+                    <span class="cantidad-texto">{{ obtenerCantidad(bebida) }}</span>
+                    <button class="btn-ctrl" (click)="abrirDetalle(bebida)">+</button>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </div>
+        </section>
+      </div>
+
+      <aside class="sidebar-bebidas escritorio-solo">
+        <div class="sidebar-header">
+          <h2>BEBIDAS</h2>
         </div>
-      </article>
+        <div class="grid-sidebar">
+          <article class="platillo-card card-pequena" *ngFor="let bebida of platillosBebida">
+            <div class="platillo-info">
+              <div class="platillo-encabezado">
+                <h3 class="platillo-nombre">{{ bebida.nombre }}</h3>
+                <span class="platillo-precio">${{ bebida.precio }}</span>
+              </div>
+              <div class="contenedor-botones-accion mt-2">
+                <button *ngIf="obtenerCantidad(bebida) === 0" class="btn-agregar btn-sm" (click)="abrirDetalle(bebida)">AGREGAR</button>
+                <div class="controles-cantidad" *ngIf="obtenerCantidad(bebida) > 0">
+                  <button class="btn-ctrl" (click)="quitarDelCarrito(bebida)">-</button>
+                  <span class="cantidad-texto">{{ obtenerCantidad(bebida) }}</span>
+                  <button class="btn-ctrl" (click)="abrirDetalle(bebida)">+</button>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </aside>
     </div>
   </main>
+
+  <div class="modal-overlay" *ngIf="mostrarModalDetalle">
+    <div class="modal-content modal-detalle">
+      <div class="detalle-header">
+        <h2>DETALLE: {{ platilloSeleccionado?.nombre | uppercase }}</h2>
+        <button class="btn-cerrar-x" (click)="cerrarDetalle()">✕</button>
+      </div>
+      
+      <div class="detalle-imagen-placeholder">
+        <span class="icono-foto">📷</span> [ IMAGEN ]
+      </div>
+      
+      <h3 class="detalle-precio">${{ platilloSeleccionado?.precio.toFixed(2) }}</h3>
+      <hr class="linea-divisora">
+      
+      <div class="form-grupo">
+        <label>SELECCIONE CANTIDAD:</label>
+        <select class="selector-cantidad" [(ngModel)]="detalleForm.cantidad">
+          <option [value]="1">1 Unidad</option>
+          <option [value]="2">2 Unidades</option>
+          <option [value]="3">3 Unidades</option>
+          <option [value]="4">4 Unidades</option>
+        </select>
+      </div>
+      
+      <div class="form-grupo mt-3">
+        <textarea class="textarea-notas" rows="3" placeholder="Notas (sin cebolla, etc.)" [(ngModel)]="detalleForm.notas"></textarea>
+      </div>
+      
+      <div class="modal-botones flex-columna">
+        <button class="btn-secundario modal-btn-hover" (click)="confirmarAgregarDetalle(false)">AGREGAR Y SEGUIR VIENDO MENÚ</button>
+        <button class="btn-primario modal-btn-hover" (click)="confirmarAgregarDetalle(true)">FINALIZAR COMPRA</button>
+      </div>
+    </div>
+  </div>
 
   <div class="modal-overlay" *ngIf="mostrarModalAuth">
     <div class="modal-content">
       <h2 class="modal-titulo">{{ tipoModal === 'registro' ? '¡Último paso!' : 'Iniciar Sesión' }}</h2>
-      <p class="modal-desc">{{ tipoModal === 'registro' ? 'Ingresa tus datos para confirmar tu pedido y notificarte por WhatsApp.' : 'Ingresa tu correo y contraseña para acceder a tu cuenta.' }}</p>
-      
+      <p class="modal-desc">{{ tipoModal === 'registro' ? 'Ingresa tus datos para confirmar tu pedido.' : 'Ingresa tu correo y contraseña.' }}</p>
       <form (ngSubmit)="procesarFormulario()" class="formulario-modal">
-        
-        <!-- Estos campos SOLO aparecen si se está registrando/ordenando -->
         <div class="form-grupo" *ngIf="tipoModal === 'registro'">
           <label>Nombre Completo:</label>
-          <input type="text" name="nombre" [(ngModel)]="usuarioForm.nombre" placeholder="Ej. Juan Pérez">
+          <input type="text" name="nombre" [(ngModel)]="usuarioForm.nombre" placeholder="Ej. César López">
         </div>
         <div class="form-grupo" *ngIf="tipoModal === 'registro'">
           <label>Teléfono (WhatsApp):</label>
           <input type="tel" name="whatsapp" [(ngModel)]="usuarioForm.whatsapp" placeholder="10 dígitos">
         </div>
-
-        <!-- Estos campos SIEMPRE aparecen -->
         <div class="form-grupo">
           <label>Correo Institucional:</label>
           <input type="email" name="correo" [(ngModel)]="usuarioForm.correo" required placeholder="@">
@@ -85,11 +214,12 @@
           <label>{{ tipoModal === 'registro' ? 'Crea una contraseña:' : 'Contraseña:' }}</label>
           <input type="password" name="password" [(ngModel)]="usuarioForm.password" required placeholder="***">
         </div>
-        
         <div class="modal-botones">
-          <button type="button" class="btn-secundario" (click)="cerrarModal()">VOLVER</button>
-          <button type="submit" class="btn-primario">{{ tipoModal === 'registro' ? 'CONFIRMAR ORDEN' : 'INGRESAR' }}</button>
+          <button type="button" class="btn-secundario modal-btn-hover" (click)="cerrarModalAuth()">VOLVER</button>
+          <button type="submit" class="btn-primario modal-btn-hover">{{ tipoModal === 'registro' ? 'CONFIRMAR ORDEN' : 'INGRESAR' }}</button>
         </div>
       </form>
     </div>
   </div>
+
+</div>

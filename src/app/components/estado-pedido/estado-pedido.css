@@ -1,0 +1,283 @@
+.estado-vista-contenedor {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background-color: #f4ebe1; 
+  font-family: 'Inter', sans-serif;
+  padding-bottom: 80px; 
+}
+
+.navbar-cafu {
+  background-color: #2c1e16;
+  padding: 10px 15px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: fixed;
+  bottom: 0;      
+  left: 0;
+  width: 100%;
+  z-index: 2000;
+  box-shadow: 0 -4px 10px rgba(0,0,0,0.15);
+}
+
+.nav-brand-container {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.nav-logo { width: 35px; height: 35px; object-fit: contain; }
+.nav-brand { display: flex; flex-direction: column; }
+.logo-unistmo { font-weight: 900; letter-spacing: 2px; font-size: 0.9rem; color: #e8b273; margin: 0; }
+.campus-tag { font-size: 0.55rem; text-transform: uppercase; letter-spacing: 1px; color: #a38c7d; }
+.nav-actions { display: flex; gap: 8px; }
+
+.btn-nav {
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-weight: 800;
+  font-size: 0.7rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+}
+
+.btn-volver { background-color: transparent; color: #e8b273; border: 1px solid #e8b273; }
+.btn-volver:hover { background-color: rgba(232, 178, 115, 0.1); }
+.btn-salir { background-color: transparent; color: #d9534f; border: 1px solid #d9534f; }
+.btn-salir:hover { background-color: #d9534f; color: #ffffff; }
+
+.estado-main {
+  padding: 30px 20px;
+  width: 100%;
+  max-width: 600px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.header-seccion {
+  width: 100%;
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.titulo-principal {
+  color: #271c15;
+  font-size: 1.8rem;
+  font-weight: 900;
+  margin: 0;
+  letter-spacing: -0.5px;
+  text-transform: uppercase;
+}
+
+.contenedor-tarjeta-estado {
+  width: 100%;
+}
+
+.tarjeta-estado {
+  background-color: #ffffff;
+  border-radius: 12px;
+  border: 1px solid #f4ebe1;
+  overflow: hidden;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+  display: flex;
+  flex-direction: column;
+}
+
+.tarjeta-header {
+  background-color: #ffffff;
+  padding: 25px 30px;
+  text-align: center;
+  border-bottom: 1px solid #f4ebe1;
+}
+
+.tarjeta-header h2 {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 900;
+  color: #2c1e16;
+  letter-spacing: 1px;
+}
+
+.tarjeta-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+  padding: 30px;
+}
+
+.columna-info {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.columna-acciones {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.dato-fila {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  text-align: center;
+}
+
+.etiqueta {
+  font-size: 0.9rem;
+  color: #666666;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.valor {
+  font-size: 1.3rem;
+  font-weight: 900;
+  color: #2c1e16;
+}
+
+.valor-destacado {
+  color: #e8b273;
+  font-size: 1.4rem;
+}
+
+.linea-divisora {
+  border: none;
+  border-top: 2px dashed #cccccc;
+  width: 80%;
+  margin: 0 auto;
+}
+
+.caja-informacion {
+  background-color: #f8f9fa;
+  border: 1px solid #e4dbd1;
+  padding: 15px;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  color: #666666;
+  text-align: center;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.caja-informacion.advertencia {
+  background-color: #fff5f5;
+  border-color: #ffcccc;
+  color: #d9534f;
+}
+
+.tarjeta-boton {
+  margin-top: 10px;
+}
+
+.btn-cancelar {
+  width: 100%;
+  background-color: transparent;
+  color: #d9534f;
+  border: 2px solid #d9534f;
+  padding: 15px;
+  border-radius: 8px;
+  font-weight: 900;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  letter-spacing: 0.5px;
+}
+
+.btn-cancelar:hover {
+  background-color: #d9534f;
+  color: #ffffff;
+}
+
+.vacio {
+  text-align: center;
+  padding: 40px 20px;
+}
+
+.vacio p {
+  color: #666666;
+  font-weight: 600;
+  margin-bottom: 20px;
+}
+
+.btn-primario {
+  background-color: #e8b273;
+  border: none;
+  color: #2c1e16;
+  padding: 12px 25px;
+  font-weight: 800;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+.btn-primario:hover {
+  background-color: #d8a05d;
+}
+
+@media (min-width: 900px) {
+  .estado-vista-contenedor {
+    padding-bottom: 0; 
+    padding-top: 75px; 
+  }
+
+  .navbar-cafu {
+    position: fixed; 
+    top: 0; 
+    bottom: auto; 
+    padding: 15px 40px; 
+  }
+  
+  .nav-logo { width: 45px; height: 45px; }
+  .logo-unistmo { font-size: 1.1rem; }
+  .campus-tag { font-size: 0.65rem; }
+  .btn-nav { padding: 10px 20px; font-size: 0.85rem; }
+
+  .estado-main {
+    max-width: 1000px;
+    padding: 60px 20px;
+  }
+
+  .titulo-principal {
+    font-size: 2.2rem;
+  }
+  
+  .tarjeta-header {
+    text-align: left;
+    padding: 25px 40px;
+  }
+
+  .tarjeta-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    padding: 40px;
+  }
+
+  .columna-info {
+    border-right: 1px solid #f4ebe1;
+    padding-right: 40px;
+    justify-content: center;
+  }
+
+  .columna-acciones {
+    justify-content: center;
+    padding-left: 10px;
+  }
+  
+  .dato-fila {
+    flex-direction: row;
+    justify-content: space-between;
+    text-align: left;
+  }
+  
+  .linea-divisora {
+    width: 100%;
+  }
+}
