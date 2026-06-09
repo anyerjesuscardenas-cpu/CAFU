@@ -19,35 +19,59 @@
       
       <div class="botones">
         <button class="btn-primario" (click)="irAMenuPublico()">VER MENÚ</button>
-        <button class="btn-secundario" (click)="abrirLogin()">INICIAR SESIÓN / REGISTRARSE</button>
+        <button class="btn-secundario" (click)="abrirModal('login')">INICIAR SESIÓN / REGISTRARSE</button>
       </div>
     </div>
 
-    <div class="modal-overlay" *ngIf="mostrarModalLogin">
+    <footer class="footer-cafu">
+      <p>© CAFU 2026</p>
+    </footer>
+  </div>
+</div>
+
+<div class="modal-overlay" *ngIf="mostrarModalAuth">
   <div class="modal-content">
-    <h2 class="modal-titulo">Iniciar Sesión</h2>
+    <button class="btn-cerrar-modal" (click)="cerrarModalAuth()">✕</button>
+    
+    <h2 class="modal-titulo">{{ tipoModal === 'registro' ? 'Crear cuenta' : 'Iniciar Sesión' }}</h2>
     <p class="modal-desc">Ingresa tus credenciales para acceder al sistema de pedidos.</p>
     
-    <form (ngSubmit)="procesarLogin()" class="formulario-modal">
-      <div class="form-grupo">
-        <label>Correo Institucional:</label>
-        <input type="email" name="correo" [(ngModel)]="usuarioLogin.correo" required placeholder="@">
-      </div>
-      <div class="form-grupo">
-        <label>Contraseña:</label>
-        <input type="password" name="password" [(ngModel)]="usuarioLogin.password" required placeholder="***">
+    <form (ngSubmit)="procesarFormulario()" class="formulario-modal">
+      <div class="form-grupo" *ngIf="tipoModal === 'registro'">
+        <label>Nombre Completo:</label>
+        <input type="text" name="nombre" [(ngModel)]="usuarioForm.nombre" placeholder="Ej. Juan Lopez">
       </div>
       
-      <div class="modal-botones">
-        <button type="button" class="btn-secundario" (click)="cerrarModal()">VOLVER</button>
-        <button type="submit" class="btn-primario">INGRESAR</button>
+      <div class="form-grupo" *ngIf="tipoModal === 'registro'">
+        <label>Teléfono (WhatsApp):</label>
+        <input type="tel" name="whatsapp" [(ngModel)]="usuarioForm.whatsapp" placeholder="10 dígitos">
+      </div>
+
+      <div class="form-grupo">
+        <label>Correo Institucional:</label>
+        <input type="email" name="correo" [(ngModel)]="usuarioForm.correo" required placeholder="@">
+      </div>
+      
+      <div class="form-grupo">
+        <label>Contraseña:</label>
+        <input type="password" name="password" [(ngModel)]="usuarioForm.password" required placeholder="***">
+      </div>
+      
+      <div class="modal-botones-columna">
+        <button type="submit" class="btn-primario">{{ tipoModal === 'registro' ? 'CREAR CUENTA' : 'INGRESAR' }}</button>
+        <button type="button" class="btn-secundario" *ngIf="tipoModal === 'login'" (click)="abrirModal('registro')">CREAR CUENTA</button>
+        <button type="button" class="btn-secundario" *ngIf="tipoModal === 'registro'" (click)="abrirModal('login')">VOLVER A INICIAR SESIÓN</button>
       </div>
     </form>
   </div>
 </div>
 
-    <footer class="footer-cafu">
-      <p>© CAFU 2026</p>
-    </footer>
+<div class="modal-overlay" *ngIf="mostrarAlerta">
+  <div class="modal-content modal-alerta">
+    <h2 class="modal-titulo">Aviso</h2>
+    <p class="modal-desc">{{ mensajeAlerta }}</p>
+    <div class="modal-botones-columna">
+      <button class="btn-primario" (click)="cerrarAlerta()">ENTENDIDO</button>
+    </div>
   </div>
 </div>

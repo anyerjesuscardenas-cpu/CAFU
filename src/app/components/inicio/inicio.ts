@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -8,35 +8,68 @@ import { FormsModule } from '@angular/forms';
   standalone: true,
   imports: [CommonModule, FormsModule],
   templateUrl: './inicio.html',
-  styleUrl: './inicio.css'
+  styleUrls: ['./inicio.css']
 })
-export class InicioComponent {
+export class InicioComponent implements OnInit {
   private router = inject(Router);
 
-  mostrarModalLogin = false;
+  mostrarModalAuth = false;
+  tipoModal: 'login' | 'registro' = 'login';
   
-  usuarioLogin = {
+  mostrarAlerta = false;
+  mensajeAlerta = '';
+
+  usuarioForm = {
+    nombre: '',
+    whatsapp: '',
     correo: '',
     password: ''
   };
+
+  ngOnInit() {
+    const sesionGuardada = localStorage.getItem('cafu_sesion');
+    if (sesionGuardada) {
+      this.router.navigate(['/menu-vista']);
+    }
+  }
 
   irAMenuPublico() {
     this.router.navigate(['/menu-vista']);
   }
 
-  abrirLogin() {
-    this.mostrarModalLogin = true;
+  abrirModal(tipo: 'login' | 'registro') {
+    this.tipoModal = tipo;
+    this.mostrarModalAuth = true;
   }
 
-  cerrarModal() {
-    this.mostrarModalLogin = false;
+  cerrarModalAuth() {
+    this.mostrarModalAuth = false;
   }
 
-  procesarLogin() {
-    console.log('Login exitoso:', this.usuarioLogin.correo);
-    this.mostrarModalLogin = false;
-    // En un sistema real, aquí guardarías el token de sesión. 
-    // Por ahora, redirigimos al menú como usuario válido.
+  mostrarNotificacion(mensaje: string) {
+    this.mensajeAlerta = mensaje;
+    this.mostrarAlerta = true;
+  }
+
+  cerrarAlerta() {
+    this.mostrarAlerta = false;
+  }
+
+  procesarFormulario() {
+    if (!this.usuarioForm.correo || !this.usuarioForm.password) {
+      this.mostrarNotificacion('Por favor completa los campos de correo y contraseña.');
+      return;
+    }
+
+    const rolUsuario = this.usuarioForm.correo === 'admin' ? 'admin' : 'cliente';
+    
+    localStorage.setItem('cafu_sesion', JSON.stringify({
+      correo: this.usuarioForm.correo,
+      nombre: this.usuarioForm.nombre || 'Usuario',
+      rol: rolUsuario
+    }));
+
+    this.mostrarModalAuth = false;
     this.router.navigate(['/menu-vista']);
   }
 }

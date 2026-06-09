@@ -10,15 +10,21 @@
     </div>
     
     <div class="nav-actions" *ngIf="!isLoggedIn">
-       <button class="btn-nav btn-iniciar" (click)="abrirModalAuth('login')">INICIAR</button>
+       <button class="btn-nav btn-iniciar" (click)="abrirModalAuth('login', false)">INICIAR</button>
        <button class="btn-nav btn-ordenar-nav" (click)="intentarOrdenar()">ORDENAR ({{ totalArticulos }})</button>
     </div>
 
-    <div class="nav-actions" *ngIf="isLoggedIn">
+    <div class="nav-actions" *ngIf="isLoggedIn && !isAdmin">
       <button class="btn-nav btn-iniciar" (click)="irAMisPedidos()">MIS PEDIDOS</button>
-      <button class="btn-nav btn-salir" (click)="cerrarSesion()">SALIR</button>
       <button class="btn-nav btn-ordenar-nav" (click)="intentarOrdenar()">ORDENAR ({{ totalArticulos }})</button>
-   </div>
+      <button class="btn-nav btn-salir" (click)="abrirModalSalir()">SALIR</button>
+    </div>
+
+    <div class="nav-actions" *ngIf="isLoggedIn && isAdmin">
+      <button class="btn-nav btn-iniciar" (click)="irACola()">COLA</button>
+      <button class="btn-nav btn-iniciar" (click)="irAAgregarPlatillo()">AGREGAR PLATILLO</button>
+      <button class="btn-nav btn-salir" (click)="abrirModalSalir()">SALIR</button>
+    </div>
   </nav>
 
   <div class="tabs-categorias movil-solo">
@@ -51,7 +57,7 @@
           </div>
           <div class="grid-platillos">
             <article class="platillo-card" *ngFor="let platillo of platillosDesayuno">
-              <div class="platillo-imagen"><span class="icono-foto">📷</span></div>
+              <div class="platillo-imagen"><span class="icono-foto">IMAGEN</span></div>
               <div class="platillo-info">
                 <div>
                   <div class="platillo-encabezado">
@@ -81,7 +87,7 @@
           </div>
           <div class="grid-platillos">
             <article class="platillo-card" *ngFor="let platillo of platillosComida">
-              <div class="platillo-imagen"><span class="icono-foto">📷</span></div>
+              <div class="platillo-imagen"><span class="icono-foto">IMAGEN</span></div>
               <div class="platillo-info">
                 <div>
                   <div class="platillo-encabezado">
@@ -109,7 +115,7 @@
           </div>
           <div class="grid-platillos">
             <article class="platillo-card" *ngFor="let bebida of platillosBebida">
-              <div class="platillo-imagen"><span class="icono-foto">📷</span></div>
+              <div class="platillo-imagen"><span class="icono-foto">IMAGEN</span></div>
               <div class="platillo-info">
                 <div>
                   <div class="platillo-encabezado">
@@ -162,11 +168,11 @@
     <div class="modal-content modal-detalle">
       <div class="detalle-header">
         <h2>DETALLE: {{ platilloSeleccionado?.nombre | uppercase }}</h2>
-        <button class="btn-cerrar-x" (click)="cerrarDetalle()">✕</button>
+        <button class="btn-cerrar-x" (click)="cerrarDetalle()">X</button>
       </div>
       
       <div class="detalle-imagen-placeholder">
-        <span class="icono-foto">📷</span> [ IMAGEN ]
+        <span class="icono-foto">IMAGEN</span>
       </div>
       
       <h3 class="detalle-precio">${{ platilloSeleccionado?.precio.toFixed(2) }}</h3>
@@ -183,42 +189,79 @@
       </div>
       
       <div class="form-grupo mt-3">
-        <textarea class="textarea-notas" rows="3" placeholder="Notas (sin cebolla, etc.)" [(ngModel)]="detalleForm.notas"></textarea>
+        <textarea class="textarea-notas" rows="3" placeholder="Notas" [(ngModel)]="detalleForm.notas"></textarea>
       </div>
       
-      <div class="modal-botones flex-columna">
-        <button class="btn-secundario modal-btn-hover" (click)="confirmarAgregarDetalle(false)">AGREGAR Y SEGUIR VIENDO MENÚ</button>
-        <button class="btn-primario modal-btn-hover" (click)="confirmarAgregarDetalle(true)">FINALIZAR COMPRA</button>
+      <div class="modal-botones-columna">
+        <button class="btn-primario" (click)="confirmarAgregarDetalle(true)">FINALIZAR COMPRA</button>
+        <button class="btn-secundario" (click)="confirmarAgregarDetalle(false)">AGREGAR Y SEGUIR VIENDO MENÚ</button>
       </div>
     </div>
   </div>
 
   <div class="modal-overlay" *ngIf="mostrarModalAuth">
     <div class="modal-content">
-      <h2 class="modal-titulo">{{ tipoModal === 'registro' ? '¡Último paso!' : 'Iniciar Sesión' }}</h2>
-      <p class="modal-desc">{{ tipoModal === 'registro' ? 'Ingresa tus datos para confirmar tu pedido.' : 'Ingresa tu correo y contraseña.' }}</p>
+      <button class="btn-cerrar-modal" (click)="cerrarModalAuth()">X</button>
+      
+      <h2 class="modal-titulo">
+        <ng-container *ngIf="esCheckout">Ultimo paso</ng-container>
+        <ng-container *ngIf="!esCheckout">{{ tipoModal === 'registro' ? 'Crear cuenta' : 'Iniciar Sesion' }}</ng-container>
+      </h2>
+      
+      <p class="modal-desc">
+        <ng-container *ngIf="esCheckout && tipoModal === 'registro'">Ingresa tus datos para confirmar tu pedido.</ng-container>
+        <ng-container *ngIf="esCheckout && tipoModal === 'login'">Inicia sesion para confirmar tu pedido.</ng-container>
+        <ng-container *ngIf="!esCheckout">Ingresa tus credenciales para acceder al sistema de pedidos.</ng-container>
+      </p>
+
       <form (ngSubmit)="procesarFormulario()" class="formulario-modal">
         <div class="form-grupo" *ngIf="tipoModal === 'registro'">
           <label>Nombre Completo:</label>
-          <input type="text" name="nombre" [(ngModel)]="usuarioForm.nombre" placeholder="Ej. César López">
+          <input type="text" name="nombre" [(ngModel)]="usuarioForm.nombre" placeholder="Nombre completo">
         </div>
         <div class="form-grupo" *ngIf="tipoModal === 'registro'">
-          <label>Teléfono (WhatsApp):</label>
-          <input type="tel" name="whatsapp" [(ngModel)]="usuarioForm.whatsapp" placeholder="10 dígitos">
+          <label>Telefono:</label>
+          <input type="tel" name="whatsapp" [(ngModel)]="usuarioForm.whatsapp" placeholder="10 digitos">
         </div>
         <div class="form-grupo">
           <label>Correo Institucional:</label>
-          <input type="email" name="correo" [(ngModel)]="usuarioForm.correo" required placeholder="@">
+          <input type="email" name="correo" [(ngModel)]="usuarioForm.correo" required placeholder="Correo">
         </div>
         <div class="form-grupo">
-          <label>{{ tipoModal === 'registro' ? 'Crea una contraseña:' : 'Contraseña:' }}</label>
-          <input type="password" name="password" [(ngModel)]="usuarioForm.password" required placeholder="***">
+          <label>Contrasena:</label>
+          <input type="password" name="password" [(ngModel)]="usuarioForm.password" required placeholder="Contrasena">
         </div>
-        <div class="modal-botones">
-          <button type="button" class="btn-secundario modal-btn-hover" (click)="cerrarModalAuth()">VOLVER</button>
-          <button type="submit" class="btn-primario modal-btn-hover">{{ tipoModal === 'registro' ? 'CONFIRMAR ORDEN' : 'INGRESAR' }}</button>
+        
+        <div class="modal-botones-columna">
+          <button type="submit" class="btn-primario">
+            <ng-container *ngIf="esCheckout">CONFIRMAR ORDEN</ng-container>
+            <ng-container *ngIf="!esCheckout">{{ tipoModal === 'registro' ? 'CREAR CUENTA' : 'INGRESAR' }}</ng-container>
+          </button>
+          <button type="button" class="btn-secundario" *ngIf="tipoModal === 'login'" (click)="abrirModalAuth('registro', esCheckout)">CREAR CUENTA</button>
+          <button type="button" class="btn-secundario" *ngIf="tipoModal === 'registro'" (click)="abrirModalAuth('login', esCheckout)">VOLVER A INICIAR SESION</button>
         </div>
       </form>
+    </div>
+  </div>
+
+  <div class="modal-overlay" *ngIf="mostrarModalSalir">
+    <div class="modal-content modal-alerta">
+      <h2 class="modal-titulo">Cerrar Sesión</h2>
+      <p class="modal-desc">¿Seguro que deseas cerrar sesión?</p>
+      <div class="modal-botones-columna">
+        <button class="btn-primario" (click)="confirmarCerrarSesion()">ACEPTAR</button>
+        <button class="btn-secundario" (click)="cerrarModalSalir()">CANCELAR</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-overlay" *ngIf="mostrarAlerta">
+    <div class="modal-content modal-alerta">
+      <h2 class="modal-titulo">Aviso</h2>
+      <p class="modal-desc">{{ mensajeAlerta }}</p>
+      <div class="modal-botones-columna">
+        <button class="btn-primario" (click)="cerrarAlerta()">ENTENDIDO</button>
+      </div>
     </div>
   </div>
 

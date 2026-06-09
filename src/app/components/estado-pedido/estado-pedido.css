@@ -221,6 +221,83 @@
   background-color: #d8a05d;
 }
 
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(44, 30, 22, 0.85); 
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 3000;
+  padding: 20px;
+  font-family: 'Inter', sans-serif;
+}
+
+.modal-content {
+  background-color: #ffffff;
+  padding: 40px 30px;
+  border-radius: 12px;
+  width: 100%;
+  max-width: 450px;
+  border: 1px solid #f4ebe1;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+  position: relative;
+}
+
+.modal-titulo {
+  color: #2c1e16;
+  margin-top: 0;
+  margin-bottom: 10px;
+  font-weight: 900;
+  font-size: 1.5rem;
+  text-align: center;
+}
+
+.modal-desc {
+  color: #666666;
+  font-size: 0.9rem;
+  text-align: center;
+  margin-bottom: 25px;
+  line-height: 1.5;
+}
+
+.modal-botones-columna {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.modal-botones-columna button {
+  width: 100%;
+  padding: 16px;
+  border-radius: 12px;
+  font-weight: 800;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-family: 'Inter', sans-serif;
+}
+
+.btn-secundario {
+  background-color: transparent;
+  color: #2c1e16;
+  border: 1px solid #cccccc;
+}
+
+.btn-secundario:hover {
+  background-color: #f4ebe1;
+  border-color: #e8b273;
+}
+
+.modal-alerta {
+  max-width: 350px;
+  text-align: center;
+}
+
 @media (min-width: 900px) {
   .estado-vista-contenedor {
     padding-bottom: 0; 

@@ -10,7 +10,7 @@
     
     <div class="nav-actions">
       <button class="btn-nav btn-volver" (click)="volverAlMenu()">VOLVER</button>
-      <button class="btn-nav btn-salir" (click)="cerrarSesion()">SALIR</button>
+      <button class="btn-nav btn-salir" (click)="abrirModalSalir()">SALIR</button>
    </div>
   </nav>
 
@@ -72,4 +72,15 @@
     </div>
 
   </main>
+
+  <div class="modal-overlay" *ngIf="mostrarModalSalir">
+    <div class="modal-content modal-alerta">
+      <h2 class="modal-titulo">Cerrar Sesión</h2>
+      <p class="modal-desc">¿Seguro que deseas cerrar sesión? Serás redirigido al menú de visitante.</p>
+      <div class="modal-botones-columna">
+        <button class="btn-primario" (click)="confirmarCerrarSesion()">ACEPTAR</button>
+        <button class="btn-secundario" (click)="cerrarModalSalir()">CANCELAR</button>
+      </div>
+    </div>
+  </div>
 </div>

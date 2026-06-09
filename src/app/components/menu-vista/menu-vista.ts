@@ -14,13 +14,20 @@ export class MenuVistaComponent implements OnInit {
   private router = inject(Router);
 
   isLoggedIn = false;
+  isAdmin = false;
   
   mostrarModalAuth = false;
   tipoModal: 'login' | 'registro' = 'login';
+  esCheckout = false;
   
   mostrarModalDetalle = false;
   platilloSeleccionado: any = null;
   detalleForm = { cantidad: 1, notas: '' };
+  
+  mostrarAlerta = false;
+  mensajeAlerta = '';
+
+  mostrarModalSalir = false;
   
   categoriaActiva = 'desayunos';
   esHoraDesayuno = true;
@@ -44,6 +51,18 @@ export class MenuVistaComponent implements OnInit {
 
   ngOnInit() {
     this.verificarHorario();
+    this.verificarSesion();
+  }
+
+  verificarSesion() {
+    const sesion = localStorage.getItem('cafu_sesion');
+    if (sesion) {
+      this.isLoggedIn = true;
+      const userData = JSON.parse(sesion);
+      this.usuarioForm.correo = userData.correo;
+      this.usuarioForm.nombre = userData.nombre;
+      this.isAdmin = userData.rol === 'admin';
+    }
   }
 
   verificarHorario() {
@@ -113,8 +132,9 @@ export class MenuVistaComponent implements OnInit {
     return this.carrito.length;
   }
 
-  abrirModalAuth(tipo: 'login' | 'registro') {
+  abrirModalAuth(tipo: 'login' | 'registro', esCheckout: boolean = false) {
     this.tipoModal = tipo;
+    this.esCheckout = esCheckout;
     this.mostrarModalAuth = true;
   }
 
@@ -122,40 +142,89 @@ export class MenuVistaComponent implements OnInit {
     this.mostrarModalAuth = false;
   }
 
+  mostrarNotificacion(mensaje: string) {
+    this.mensajeAlerta = mensaje;
+    this.mostrarAlerta = true;
+  }
+
+  cerrarAlerta() {
+    this.mostrarAlerta = false;
+  }
+
   intentarOrdenar() {
     if (this.totalArticulos === 0) {
-      alert('Tu carrito está vacío. Agrega algunos platillos primero.');
+      this.mostrarNotificacion('Tu carrito está vacío. Agrega algunos platillos primero.');
       return;
     }
     
     if (!this.isLoggedIn) {
-      this.abrirModalAuth('registro');
+      this.abrirModalAuth('login', true);
     } else {
       this.confirmarPedido();
     }
   }
 
   procesarFormulario() {
+    if (this.tipoModal === 'registro' && (!this.usuarioForm.nombre || !this.usuarioForm.whatsapp)) {
+      this.mostrarNotificacion('Por favor completa todos los datos para el registro.');
+      return;
+    }
+
+    if (!this.usuarioForm.correo || !this.usuarioForm.password) {
+      this.mostrarNotificacion('Por favor ingresa tu correo y contraseña.');
+      return;
+    }
+
+    const rolUsuario = this.usuarioForm.correo === 'admin' ? 'admin' : 'cliente';
+    
+    localStorage.setItem('cafu_sesion', JSON.stringify({
+      correo: this.usuarioForm.correo,
+      nombre: this.usuarioForm.nombre || 'Usuario',
+      rol: rolUsuario
+    }));
+
     this.isLoggedIn = true;
+    this.isAdmin = rolUsuario === 'admin';
     this.mostrarModalAuth = false;
-    if (this.tipoModal === 'registro') {
+
+    if (this.esCheckout) {
       this.confirmarPedido();
     } else {
-      alert('¡Bienvenido de vuelta!');
+      this.mostrarNotificacion('Acceso concedido al sistema.');
     }
   }
 
   confirmarPedido() {
-    alert(`¡Pedido confirmado!\nRecibirás un mensaje de WhatsApp cuando esté listo.`);
+    this.mostrarNotificacion('Pedido confirmado. Recibirás un mensaje de WhatsApp cuando esté listo.');
     this.carrito = []; 
   }
 
-  cerrarSesion() {
+  abrirModalSalir() {
+    this.mostrarModalSalir = true;
+  }
+
+  cerrarModalSalir() {
+    this.mostrarModalSalir = false;
+  }
+
+  confirmarCerrarSesion() {
+    localStorage.removeItem('cafu_sesion');
     this.isLoggedIn = false;
+    this.isAdmin = false;
     this.carrito = [];
+    this.usuarioForm = { nombre: '', whatsapp: '', correo: '', password: '' };
+    this.mostrarModalSalir = false;
   }
 
   irAMisPedidos() {
     this.router.navigate(['/estado-pedido']);
+  }
+
+  irACola() {
+    this.mostrarNotificacion('Redirigiendo a la Cola de Pedidos...');
+  }
+
+  irAAgregarPlatillo() {
+    this.mostrarNotificacion('Redirigiendo a Agregar Platillo...');
   }
 }

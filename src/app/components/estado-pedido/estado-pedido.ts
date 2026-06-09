@@ -20,16 +20,28 @@ export class EstadoPedidoComponent {
     puedeCancelar: true
   };
 
+  mostrarModalSalir = false;
+
   volverAlMenu() {
     this.router.navigate(['/menu-vista']);
   }
 
-  cerrarSesion() {
-    this.router.navigate(['/inicio']);
+  abrirModalSalir() {
+    this.mostrarModalSalir = true;
+  }
+
+  cerrarModalSalir() {
+    this.mostrarModalSalir = false;
+  }
+
+  confirmarCerrarSesion() {
+    localStorage.removeItem('cafu_sesion');
+    this.mostrarModalSalir = false;
+    this.router.navigate(['/menu-vista']);
   }
 
   cancelarPedido() {
-    if (this.pedidoActivo.puedeCancelar) {
+    if (this.pedidoActivo?.puedeCancelar) {
       this.pedidoActivo = null as any;
       this.volverAlMenu();
     }
