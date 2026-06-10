@@ -221,10 +221,10 @@ export class MenuVistaComponent implements OnInit {
   }
 
   irACola() {
-    this.mostrarNotificacion('Redirigiendo a la Cola de Pedidos...');
+    this.router.navigate(['/cola-pedidos']);
   }
 
   irAAgregarPlatillo() {
-    this.mostrarNotificacion('Redirigiendo a Agregar Platillo...');
+    this.router.navigate(['/agregar-platillo']);
   }
 }

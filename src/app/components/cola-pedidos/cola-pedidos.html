@@ -1,0 +1,129 @@
+<div class="cola-vista-contenedor">
+  <nav class="navbar-cafu">
+    <div class="nav-brand-container">
+      <img src="/imagenes/logo-blanco.png" alt="Logo CAFU" class="nav-logo">
+      <div class="nav-brand">
+        <span class="logo-unistmo">UNISTMO</span>
+        <span class="campus-tag">Campus Tehuantepec</span>
+      </div>
+    </div>
+    
+    <div class="nav-actions">
+      <button class="btn-nav btn-volver" (click)="volverAlMenu()">VOLVER</button>
+      <button class="btn-nav btn-iniciar" (click)="irAAgregarPlatillo()">AGREGAR PLATILLO</button>
+      <button class="btn-nav btn-salir" (click)="abrirModalSalir()">SALIR</button>
+   </div>
+  </nav>
+
+  <main class="cola-main">
+    <div class="header-seccion">
+      <h1 class="titulo-principal">Control de Cola</h1>
+    </div>
+
+    <div class="contenedor-tabla">
+      <table class="tabla-cola" *ngIf="pedidos.length > 0">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>DETALLES</th>
+            <th>ACCIÓN</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let pedido of pedidos">
+            <td class="celda-id">#{{ pedido.id }}</td>
+            <td>
+              <button class="btn-tabla-secundario" (click)="abrirDetalle(pedido)">VER DETALLES</button>
+            </td>
+            <td>
+              <button class="btn-tabla-primario" (click)="marcarComoListo(pedido.id)">LISTO</button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      
+      <div class="vacio" *ngIf="pedidos.length === 0">
+        <p>No hay pedidos en la cola actualmente.</p>
+      </div>
+    </div>
+  </main>
+
+  <div class="modal-overlay" *ngIf="mostrarModalDetalle">
+    <div class="modal-content">
+      <button class="btn-cerrar-modal" (click)="cerrarDetalle()">✕</button>
+      
+      <h2 class="modal-titulo">Pedido #{{ pedidoSeleccionado?.id }}</h2>
+      <p class="modal-desc">Cliente: {{ pedidoSeleccionado?.cliente }}</p>
+
+      <div class="lista-detalles">
+        <div class="item-detalle" *ngFor="let platillo of pedidoSeleccionado?.platillos">
+          <span class="cantidad-detalle">{{ platillo.cantidad }}x</span>
+          <span class="nombre-detalle">{{ platillo.nombre }}</span>
+        </div>
+      </div>
+      
+      <div class="modal-botones-columna">
+        <button class="btn-primario" (click)="cerrarDetalle()">CERRAR DETALLES</button>
+        <button class="btn-alerta" (click)="abrirModalIncidencia()">NOTIFICAR PROBLEMA</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-overlay" *ngIf="mostrarModalIncidencia">
+    <div class="modal-content modal-incidencia">
+      <button class="btn-cerrar-modal" (click)="cerrarModalIncidencia()">✕</button>
+      
+      <h2 class="modal-titulo">Notificar Problema</h2>
+
+      <div class="resumen-incidencia">
+        <p class="resumen-texto"><strong>Pedido:</strong> #{{ pedidoSeleccionado?.id }}</p>
+        <p class="resumen-texto"><strong>Cliente:</strong> {{ pedidoSeleccionado?.cliente }}</p>
+        <ul class="lista-resumen">
+          <li *ngFor="let platillo of pedidoSeleccionado?.platillos">
+            {{ platillo.cantidad }}x {{ platillo.nombre }}
+          </li>
+        </ul>
+      </div>
+
+      <div class="form-grupo mt-3">
+        <label>MOTIVO DE LA INCIDENCIA:</label>
+        <select class="selector-modal" [(ngModel)]="motivoIncidencia">
+          <option value="Error en preparación">Error en preparación</option>
+          <option value="Falta de insumos">Falta de insumos</option>
+          <option value="Retraso en cocina">Retraso en cocina</option>
+          <option value="Otro">Otro</option>
+        </select>
+      </div>
+
+      <div class="form-grupo mt-3">
+        <textarea class="textarea-notas" rows="4" placeholder="Escribe aquí los detalles adicionales para el cliente..." [(ngModel)]="detallesIncidencia"></textarea>
+      </div>
+
+      <div class="modal-botones-columna mt-4">
+        <button class="btn-whatsapp" (click)="enviarPorWhatsApp()">ENVIAR POR WHATSAPP</button>
+        <button class="btn-secundario" (click)="cerrarModalIncidencia()">CANCELAR</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-overlay" *ngIf="mostrarModalSalir">
+    <div class="modal-content modal-alerta-cuadro">
+      <h2 class="modal-titulo">Cerrar Sesión</h2>
+      <p class="modal-desc">¿Seguro que deseas cerrar sesión? Serás redirigido al menú de visitante.</p>
+      <div class="modal-botones-columna">
+        <button class="btn-primario" (click)="confirmarCerrarSesion()">ACEPTAR</button>
+        <button class="btn-secundario" (click)="cerrarModalSalir()">CANCELAR</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-overlay" *ngIf="mostrarAlerta">
+    <div class="modal-content modal-alerta-cuadro">
+      <h2 class="modal-titulo">Aviso</h2>
+      <p class="modal-desc">{{ mensajeAlerta }}</p>
+      <div class="modal-botones-columna">
+        <button class="btn-primario" (click)="cerrarAlerta()">ENTENDIDO</button>
+      </div>
+    </div>
+  </div>
+</div>

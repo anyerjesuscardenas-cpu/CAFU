@@ -1,0 +1,111 @@
+<div class="agregar-vista-contenedor">
+  <nav class="navbar-cafu">
+    <div class="nav-brand-container">
+      <img src="/imagenes/logo-blanco.png" alt="Logo CAFU" class="nav-logo">
+      <div class="nav-brand">
+        <span class="logo-unistmo">UNISTMO</span>
+        <span class="campus-tag">Campus Tehuantepec</span>
+      </div>
+    </div>
+    
+    <div class="nav-actions">
+      <button class="btn-nav btn-volver" (click)="abrirModalVolver()">VOLVER</button>
+      <button class="btn-nav btn-iniciar" (click)="irACola()">COLA</button>
+      <button class="btn-nav btn-salir" (click)="abrirModalSalir()">SALIR</button>
+   </div>
+  </nav>
+
+  <main class="agregar-main">
+    <div class="header-seccion">
+      <h1 class="titulo-principal">NUEVO PLATILLO</h1>
+    </div>
+
+    <div class="contenedor-tarjeta-form">
+      <article class="tarjeta-formulario">
+        
+        <form (ngSubmit)="guardarPlatillo()" class="layout-formulario">
+          
+          <div class="columna-datos">
+            <div class="campos-texto">
+              <div class="form-grupo">
+                <label>NOMBRE DEL PLATILLO:</label>
+                <input type="text" name="nombre" [(ngModel)]="nuevoPlatillo.nombre" placeholder="Ej. Tacos de asada">
+              </div>
+
+              <div class="form-grupo mt-3">
+                <label>CATEGORÍA:</label>
+                <select class="selector-input" name="categoria" [(ngModel)]="nuevoPlatillo.categoria">
+                  <option value="Desayunos">Desayunos</option>
+                  <option value="Comidas">Comidas</option>
+                  <option value="Bebidas">Bebidas</option>
+                </select>
+              </div>
+
+              <div class="form-grupo mt-3">
+                <label>PRECIO ($):</label>
+                <input type="number" name="precio" [(ngModel)]="nuevoPlatillo.precio" placeholder="0.00" min="0" step="0.50">
+              </div>
+            </div>
+
+            <div class="accion-izq escritorio-solo">
+              <button type="button" class="btn-secundario" (click)="abrirModalVolver()">CANCELAR</button>
+            </div>
+          </div>
+
+          <div class="columna-multimedia">
+            <div class="form-grupo">
+              <label>SUBIR FOTO:</label>
+              <div class="caja-subida-archivo">
+                <div class="icono-archivo">[ FOTO ]</div>
+                <p class="texto-archivo">{{ nuevoPlatillo.nombreArchivo || 'Ningún archivo seleccionado' }}</p>
+                <label class="btn-seleccionar-archivo">
+                  SELECCIONAR ARCHIVO
+                  <input type="file" (change)="onFileSelected($event)" accept="image/*" class="input-file-oculto">
+                </label>
+              </div>
+            </div>
+
+            <div class="tarjeta-acciones">
+              <button type="submit" class="btn-primario">GUARDAR EN MENÚ</button>
+              <button type="button" class="btn-secundario movil-solo" (click)="abrirModalVolver()">CANCELAR</button>
+            </div>
+          </div>
+          
+        </form>
+
+      </article>
+    </div>
+  </main>
+
+  <div class="modal-overlay" *ngIf="mostrarModalVolver">
+    <div class="modal-content modal-alerta-cuadro">
+      <h2 class="modal-titulo">Atención</h2>
+      <p class="modal-desc">¿Seguro que deseas salir? Se perderán los datos ingresados y se cancelará la operación.</p>
+      <div class="modal-botones-columna">
+        <button class="btn-primario" (click)="confirmarVolver()">SALIR SIN GUARDAR</button>
+        <button class="btn-secundario" (click)="cerrarModalVolver()">CONTINUAR EDITANDO</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-overlay" *ngIf="mostrarModalSalir">
+    <div class="modal-content modal-alerta-cuadro">
+      <h2 class="modal-titulo">Cerrar Sesión</h2>
+      <p class="modal-desc">¿Seguro que deseas cerrar sesión? Serás redirigido al menú de visitante.</p>
+      <div class="modal-botones-columna">
+        <button class="btn-primario" (click)="confirmarCerrarSesion()">ACEPTAR</button>
+        <button class="btn-secundario" (click)="cerrarModalSalir()">CANCELAR</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-overlay" *ngIf="mostrarAlerta">
+    <div class="modal-content modal-alerta-cuadro">
+      <h2 class="modal-titulo">Aviso</h2>
+      <p class="modal-desc">{{ mensajeAlerta }}</p>
+      <div class="modal-botones-columna">
+        <button class="btn-primario" (click)="cerrarAlerta()">ENTENDIDO</button>
+      </div>
+    </div>
+  </div>
+</div>
